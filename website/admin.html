@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty's Admin - Analytics Test</title>
+    <script src="assets/js/site-data.js"></script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        body {
+            background: linear-gradient(180deg, #100d18 0%, #0b0a10 100%);
+            color: #f4f1f8;
+        }
+        .admin-shell {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 32px 20px 56px;
+        }
+        .admin-hero {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .admin-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            line-height: 1.05;
+            margin: 0;
+        }
+        .admin-subtitle {
+            color: rgba(244, 241, 248, 0.76);
+            max-width: 70ch;
+            margin: 0;
+        }
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .admin-card {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+            padding: 18px;
+            backdrop-filter: blur(14px);
+        }
+        .admin-card h2,
+        .admin-card h3 {
+            margin: 0 0 12px;
+            font-family: var(--font-heading);
+        }
+        .control-row {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .control-row label {
+            font-size: 0.9rem;
+            color: rgba(244, 241, 248, 0.78);
+        }
+        .control-row select,
+        .control-row input,
+        .control-row textarea {
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(8, 7, 12, 0.88);
+            color: #fff;
+            padding: 0.8rem 0.95rem;
+            font: inherit;
+        }
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .admin-btn {
+            border: 0;
+            border-radius: 999px;
+            padding: 0.72rem 1rem;
+            cursor: pointer;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, var(--salon-purple), var(--barbershop-blue));
+        }
+        .admin-btn.secondary {
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .admin-btn.ghost {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .event-log {
+            display: grid;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .event-item {
+            padding: 12px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .event-item pre {
+            margin: 8px 0 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: rgba(244, 241, 248, 0.78);
+            font-size: 0.86rem;
+        }
+        .small-note {
+            margin-top: 10px;
+            color: rgba(244, 241, 248, 0.65);
+            font-size: 0.9rem;
+        }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-radius: 999px;
+            padding: 0.45rem 0.75rem;
+            background: rgba(255, 255, 255, 0.08);
+            color: rgba(244, 241, 248, 0.9);
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        @media (max-width: 768px) {
+            .admin-shell {
+                padding: 20px 14px 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="admin-shell">
+        <section class="admin-hero">
+            <div class="pill">Admin Analytics Test</div>
+            <h1 class="admin-title">Debug CTA analytics without opening DevTools</h1>
+            <p class="admin-subtitle">Use this page to simulate service and product clicks, inspect the generated <strong>dataLayer</strong> payloads, and confirm what would be sent to GA4 or Tag Manager.</p>
+            <div class="button-row">
+                <a class="admin-btn secondary" href="index.html">Open live site</a>
+                <button class="admin-btn ghost" type="button" id="clearLogBtn">Clear event log</button>
+            </div>
+        </section>
+
+        <section class="admin-grid">
+            <article class="admin-card">
+                <h2>Test Controls</h2>
+                <div class="control-row">
+                    <label for="modeSelect">Mode</label>
+                    <select id="modeSelect">
+                        <option value="salon">Salon</option>
+                        <option value="barber">Barber</option>
+                    </select>
+                </div>
+                <div class="control-row">
+                    <label for="serviceSelect">Service</label>
+                    <select id="serviceSelect"></select>
+                </div>
+                <div class="control-row">
+                    <label for="productSelect">Product</label>
+                    <select id="productSelect"></select>
+                </div>
+                <div class="button-row">
+                    <button class="admin-btn" type="button" id="simulateServiceBtn">Simulate service click</button>
+                    <button class="admin-btn" type="button" id="simulateProductBtn">Simulate product click</button>
+                </div>
+                <p class="small-note">These buttons call the analytics tracker directly. They do not open WhatsApp, so you can test the payloads safely.</p>
+            </article>
+
+            <article class="admin-card">
+                <h2>Payload Preview</h2>
+                <div class="control-row">
+                    <label for="eventType">Last event source</label>
+                    <input id="eventType" type="text" readonly value="none yet">
+                </div>
+                <div class="control-row">
+                    <label for="eventJson">Latest event JSON</label>
+                    <textarea id="eventJson" rows="10" readonly placeholder="Click a test button to see the payload here."></textarea>
+                </div>
+                <div class="button-row">
+                    <button class="admin-btn secondary" type="button" id="refreshLogBtn">Refresh log</button>
+                </div>
+            </article>
+        </section>
+
+        <section class="admin-card" style="margin-top: 16px;">
+            <h3>Event Log</h3>
+            <div id="eventLog" class="event-log"></div>
+        </section>
+    </main>
+
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () {
+            window.__gtagCalls = window.__gtagCalls || [];
+            window.__gtagCalls.push(Array.from(arguments));
+        };
+    </script>
+    <script src="assets/js/script.js"></script>
+    <script>
+        (function () {
+            const modeSelect = document.getElementById('modeSelect');
+            const serviceSelect = document.getElementById('serviceSelect');
+            const productSelect = document.getElementById('productSelect');
+            const eventType = document.getElementById('eventType');
+            const eventJson = document.getElementById('eventJson');
+            const eventLog = document.getElementById('eventLog');
+            const simulateServiceBtn = document.getElementById('simulateServiceBtn');
+            const simulateProductBtn = document.getElementById('simulateProductBtn');
+            const refreshLogBtn = document.getElementById('refreshLogBtn');
+            const clearLogBtn = document.getElementById('clearLogBtn');
+
+            function currentServices() {
+                return modeSelect.value === 'barber' ? window.BEAUTYS_SITE_DATA.barbershopServices : window.BEAUTYS_SITE_DATA.salonServices;
+            }
+
+            function serviceLabel(service) {
+                return `${service.id} - ${service.name_en}`;
+            }
+
+            function productLabel(product) {
+                return `${product.id} - ${product.name_en}`;
+            }
+
+            function populateOptions() {
+                serviceSelect.innerHTML = currentServices().map((service) => `<option value="${service.id}">${serviceLabel(service)}</option>`).join('');
+                productSelect.innerHTML = window.BEAUTYS_SITE_DATA.products.map((product) => `<option value="${product.id}">${productLabel(product)}</option>`).join('');
+            }
+
+            function renderLog() {
+                const events = window.__beautysAnalyticsEvents || [];
+                if (!events.length) {
+                    eventLog.innerHTML = '<div class="event-item">No events yet. Trigger a simulation to inspect the payload.</div>';
+                    eventType.value = 'none yet';
+                    eventJson.value = '';
+                    return;
+                }
+                const last = events[events.length - 1];
+                eventType.value = last.source;
+                eventJson.value = JSON.stringify(last.payload, null, 2);
+                eventLog.innerHTML = events.slice(-10).reverse().map((entry) => `
+                    <div class="event-item">
+                        <strong>${entry.source}</strong> <span style="opacity:0.7;">${entry.timestamp}</span>
+                        <pre>${JSON.stringify(entry.payload, null, 2)}</pre>
+                    </div>
+                `).join('');
+            }
+
+            modeSelect.addEventListener('change', () => {
+                populateOptions();
+                if (typeof window.setMode === 'function') {
+                    window.setMode(modeSelect.value);
+                }
+            });
+
+            simulateServiceBtn.addEventListener('click', () => {
+                const service = currentServices().find((item) => item.id === serviceSelect.value);
+                if (!service || typeof window.trackCTA !== 'function') return;
+                window.trackCTA('order_service', `${service.id} - ${service.name_en}`);
+                renderLog();
+            });
+
+            simulateProductBtn.addEventListener('click', () => {
+                const product = window.BEAUTYS_SITE_DATA.products.find((item) => item.id === productSelect.value);
+                if (!product || typeof window.trackCTA !== 'function') return;
+                window.trackCTA('order_product', `${product.id} - ${product.name_en}`);
+                renderLog();
+            });
+
+            refreshLogBtn.addEventListener('click', renderLog);
+            clearLogBtn.addEventListener('click', () => {
+                window.__beautysAnalyticsEvents = [];
+                if (Array.isArray(window.dataLayer)) {
+                    window.dataLayer.length = 0;
+                }
+                renderLog();
+            });
+
+            populateOptions();
+            renderLog();
+        }());
+    </script>
+</body>
+</html>

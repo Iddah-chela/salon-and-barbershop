@@ -1,0 +1,336 @@
+{
+  "business": {
+    "name": "Beauty's Salon & Barbershop",
+    "tagline": "Where Elegance Meets Excellence",
+    "owner": "Iddah Chelangat",
+    "phone": "+254 112 877 755",
+    "email": "iddahchelangat1@gmail.com",
+    "whatsapp": "+254112877755",
+    "address": "Lavington, Nairobi",
+    "city": "Nairobi, Kenya",
+    "hours": "Monday - Sunday: 9:00 AM - 6:00 PM",
+    "cancellationPolicy": "Free cancellation up to 5 hours before appointment",
+    "depositRequired": true,
+    "social": {
+      "instagram": "https://instagram.com/beautys_salon_barbershop",
+      "facebook": "https://facebook.com/beautys-salon-barbershop",
+      "tiktok": "https://tiktok.com/@beautys_salon"
+    }
+  },
+  "salonServices": [
+    {
+      "id": "s1",
+      "name_en": "Classic Haircut & Style",
+      "name_sw": "Kunyoa Nchi na Kubuni",
+      "price": 1500,
+      "duration": "45 min",
+      "description_en": "Professional cut and style with premium finishing.",
+      "description_sw": "Kunyoa na kubuni kwa gharama"
+    },
+    {
+      "id": "s2",
+      "name_en": "Hair Color Treatment",
+      "name_sw": "Rangi ya Nchi",
+      "price": 3500,
+      "duration": "2 hours",
+      "description_en": "Full color transformation with expert color specialists.",
+      "description_sw": "Badilisha rangi yako kwa mtaalamu"
+    },
+    {
+      "id": "s3",
+      "name_en": "Braiding & Weaving",
+      "name_sw": "Kusambaza na Kununa",
+      "price": 2500,
+      "duration": "1.5 - 3 hours",
+      "description_en": "Professional braids, cornrows, and weaving services.",
+      "description_sw": "Kusambaza, cornrows, na kununa"
+    },
+    {
+      "id": "s4",
+      "name_en": "Hair Wash & Deep Conditioning",
+      "name_sw": "Kuosha na Kujenga Nchi",
+      "price": 1000,
+      "duration": "45 min",
+      "description_en": "Luxurious wash with deep conditioning treatment.",
+      "description_sw": "Kuosha na kujenga nchi kwa malalika"
+    },
+    {
+      "id": "s5",
+      "name_en": "Spa Pedicure",
+      "name_sw": "Pedicure ya Spa",
+      "price": 1800,
+      "duration": "1 hour",
+      "description_en": "Full pedicure with massage and premium polish.",
+      "description_sw": "Pedicure kamili na massage"
+    },
+    {
+      "id": "s6",
+      "name_en": "Manicure Service",
+      "name_sw": "Huduma ya Mikono",
+      "price": 1500,
+      "duration": "50 min",
+      "description_en": "Elegant manicure with gel or regular polish.",
+      "description_sw": "Mikono ya ajabu na rangi"
+    }
+  ],
+  "barbershopServices": [
+    {
+      "id": "b1",
+      "name_en": "Classic Barbershop Cut",
+      "name_sw": "Kunyoa Kitamaduni",
+      "price": 800,
+      "duration": "30 min",
+      "description_en": "Traditional sharp barbershop cut with precision fade.",
+      "description_sw": "Kunyoa kwa njia ya kitamaduni"
+    },
+    {
+      "id": "b2",
+      "name_en": "Premium Fade & Design",
+      "name_sw": "Fade na Muundo",
+      "price": 1200,
+      "duration": "40 min",
+      "description_en": "Custom fade with detailed design and line work.",
+      "description_sw": "Fade na muundo maalum"
+    },
+    {
+      "id": "b3",
+      "name_en": "Beard Grooming & Shape",
+      "name_sw": "Kuosha na Kubuni Ndevu",
+      "price": 700,
+      "duration": "30 min",
+      "description_en": "Professional beard trim, shape, and conditioning.",
+      "description_sw": "Kuosha ndevu na kuzunguza"
+    },
+    {
+      "id": "b4",
+      "name_en": "Hot Towel Shave",
+      "name_sw": "Kunyolewa kwa Taulo ya Joto",
+      "price": 1500,
+      "duration": "45 min",
+      "description_en": "Premium hot towel shave with relaxation treatment.",
+      "description_sw": "Kunyolewa kwa taulo ya joto na mrelezi"
+    },
+    {
+      "id": "b5",
+      "name_en": "Line-Up & Detailing",
+      "name_sw": "Laini na Maelezo",
+      "price": 600,
+      "duration": "20 min",
+      "description_en": "Sharp line-up and detail work.",
+      "description_sw": "Laini kali na maelezo mahususi"
+    },
+    {
+      "id": "b6",
+      "name_en": "Scalp Treatment",
+      "name_sw": "Matibabu ya Kichwa",
+      "price": 1000,
+      "duration": "45 min",
+      "description_en": "Therapeutic scalp massage with premium oils.",
+      "description_sw": "Matibabu ya kichwa na taili"
+    }
+  ],
+  "staff": [
+    {
+      "id": 1,
+      "name": "Grace Kamau",
+      "role_en": "Senior Stylist & Creative Director",
+      "role_sw": "Mtaalamu wa Juu na Mkurugenzi wa Sanaa",
+      "bio_en": "With 12 years of experience, Grace specializes in color transformations and custom styling. Her eye for detail and creative vision have made her a favorite among our clients.",
+      "bio_sw": "Na miaka 12 ya uzoefu, Grace anajua kutengeneza rangi nzuri na kubunia stilo. Macho yake ya maelezo yanamuita mgeni anayependezwa.",
+      "specialty": "Hair Color & Advanced Styling"
+    },
+    {
+      "id": 2,
+      "name": "Amara Kipchoge",
+      "role_en": "Braiding Specialist",
+      "role_sw": "Mtaalamu wa Kusambaza",
+      "bio_en": "Amara is a master of all braiding techniques with an artistic flair. Her intricate designs and fast turnaround make her highly sought after.",
+      "bio_sw": "Amara ni bwana wa kusambaza kwa njia za sanaa. Muundo wake wa ajabu unafanya wangu wanaomtafuta sana.",
+      "specialty": "Braids, Cornrows, Weaving"
+    },
+    {
+      "id": 3,
+      "name": "James Omondi",
+      "role_en": "Head Barber & Fade Master",
+      "role_sw": "Fundi Mkuu wa Nchi",
+      "bio_en": "James is a certified master barber with 15+ years of experience. His precision fades and design work are legendary in Nairobi's barbershop scene.",
+      "bio_sw": "James ni fundi aliyesalia kwa miaka 15+. Kazi yake ya fade ni maajabu katika Nairobi.",
+      "specialty": "Fades, Design Work, Hot Towel Shaves"
+    },
+    {
+      "id": 4,
+      "name": "Zainab Hassan",
+      "role_en": "Nail Technician",
+      "role_sw": "Mtaalamu wa Mikono",
+      "bio_en": "Zainab combines precision with artistry, creating stunning nail designs. Her gentle approach and attention to nail health make her clients' regular visitors.",
+      "bio_sw": "Zainab hufanya mikono ya ajabu kwa ujumbe. Kazi yake ya haraka na safi inayopendeeza.",
+      "specialty": "Manicure, Pedicure, Nail Art"
+    },
+    {
+      "id": 5,
+      "name": "Marcus Kiplagat",
+      "role_en": "Master Barber & Beard Specialist",
+      "role_sw": "Fundi wa Ndevu",
+      "bio_en": "Marcus is known for his expert beard sculpting and meticulous line work. His clients appreciate his old-school barber charm and modern technique blend.",
+      "bio_sw": "Marcus anajua kutengeneza ndevu kwa ujumbe. Wageni wake wanapenda kazi yake ya kale na mpya.",
+      "specialty": "Beard Design, Hot Shaves, Line-ups"
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Priya Singh",
+      "text_en": "The team at Beauty's truly delivered on their promise of elegance. My hair transformation was absolutely stunning!",
+      "text_sw": "Timu ya Beauty's ilijifanya vizuri sana. Nchi yangu ilibadilika kwa ajabu!",
+      "rating": 5,
+      "service": "Hair Color Treatment"
+    },
+    {
+      "name": "David Kariuki",
+      "text_en": "James's fade work is impeccable. Every time I come in, I know I'm getting the sharpest cut in the city.",
+      "text_sw": "Kazi ya James ni nzuri sana. Kila wakati nikija, najua ninapata kunyoa kali zaidi.",
+      "rating": 5,
+      "service": "Premium Fade & Design"
+    },
+    {
+      "name": "Sophie Mwangi",
+      "text_en": "I tried their braiding service and was blown away by the speed and quality. Grace was so helpful in designing my look!",
+      "text_sw": "Kusambaza kwao kuna kasi na ubora. Grace alionea mengi katika muundo wangu.",
+      "rating": 5,
+      "service": "Braiding & Weaving"
+    },
+    {
+      "name": "Ahmed Hassan",
+      "text_en": "The hot towel shave experience was incredible. Marcus made me feel like royalty. Will definitely be back!",
+      "text_sw": "Kunyolewa na taulo ya joto ilikuwa ya ajabu. Marcus alionea sana. Nitarudi kabisa!",
+      "rating": 5,
+      "service": "Hot Towel Shave"
+    },
+    {
+      "name": "Natalie Okonkwo",
+      "text_en": "Finally found a salon that understands luxury service. The customer care is exceptional!",
+      "text_sw": "Mwishowe nimepata salon inayofahamu huduma ya ajabu. Huduma ya wageni ni nzuri sana!",
+      "rating": 5,
+      "service": "Hair Wash & Deep Conditioning"
+    }
+  ],
+  "products": [
+    {
+      "id": "p1",
+      "name_en": "Premium Hair Growth Oil",
+      "name_sw": "Taili ya Kukua kwa Nchi",
+      "price": 2200,
+      "description_en": "100% natural blend with argan and coconut oil. Promotes growth and shine.",
+      "description_sw": "Taili asili kamili. Inasaidia nchi kukua na kuangazia."
+    },
+    {
+      "id": "p2",
+      "name_en": "Deep Conditioning Mask",
+      "name_sw": "Maji ya Kujenga Nchi",
+      "price": 1800,
+      "description_en": "Professional-grade mask for damaged and dry hair.",
+      "description_sw": "Maji kwa nchi mbaya na kavu."
+    },
+    {
+      "id": "p3",
+      "name_en": "Luxury Shampoo Bar",
+      "name_sw": "Sabuni ya Kuosha",
+      "price": 1200,
+      "description_en": "Eco-friendly shampoo bar. Lasts 2x longer than liquid shampoo.",
+      "description_sw": "Sabuni ya kuosha kwa muda mrefu."
+    },
+    {
+      "id": "p4",
+      "name_en": "Leave-In Conditioner",
+      "name_sw": "Maji ya Kutoweka",
+      "price": 1500,
+      "description_en": "Lightweight formula for daily use. Detangles and protects.",
+      "description_sw": "Maji kwa kila siku. Inasaidia kumenyeza nchi."
+    },
+    {
+      "id": "p5",
+      "name_en": "Beard Oil & Balm Duo",
+      "name_sw": "Taili na Balm ya Ndevu",
+      "price": 2500,
+      "description_en": "Premium grooming set with conditioning and shine.",
+      "description_sw": "Taili na balm kwa ndevu nzuri."
+    },
+    {
+      "id": "p6",
+      "name_en": "Volumizing Hair Spray",
+      "name_sw": "Spray ya Kubalua",
+      "price": 1000,
+      "description_en": "Lightweight spray for volume and hold.",
+      "description_sw": "Spray kwa kubalua nchi."
+    }
+  ],
+  "faq": [
+    {
+      "question_en": "How do I book an appointment?",
+      "question_sw": "Ninataka kuagiza wakati?",
+      "answer_en": "You can book via WhatsApp (+254 112 877 755), call us, or visit in person. Please book at least 24 hours in advance.",
+      "answer_sw": "Unaweza kuagiza kupitia WhatsApp, simu, au kuja nchi. Tafadhali agiza saa 24 kabla."
+    },
+    {
+      "question_en": "What is your cancellation policy?",
+      "question_sw": "Kuna sera gani kwa kugeuza agizo?",
+      "answer_en": "Free cancellation up to 5 hours before your appointment. Cancellations within 5 hours may incur a 50% fee.",
+      "answer_sw": "Unaweza kugeuza wakati bila malipo saa 5 kabla. Baada ya saa 5 kuna adhabu ya asilimia 50."
+    },
+    {
+      "question_en": "Do you accept walk-ins?",
+      "question_sw": "Kunaweza kuja bila kuagiza?",
+      "answer_en": "Yes! We accept walk-ins based on availability. Bookings are prioritized, so calling ahead ensures shorter wait times.",
+      "answer_sw": "Ndiyo! Lakini agizo ni bora kuliko kuja bila kuagiza."
+    },
+    {
+      "question_en": "Do you offer gift cards?",
+      "question_sw": "Mnakuwa gift cards?",
+      "answer_en": "Yes! Gift cards are available in denominations of 2000, 5000, and 10000 KSH. Perfect for gifts!",
+      "answer_sw": "Ndiyo! Kuna gift cards 2000, 5000, na 10000 KSH."
+    },
+    {
+      "question_en": "Is a deposit required?",
+      "question_sw": "Kuna pesa ya kuanzia?",
+      "answer_en": "Yes, a 30% deposit is required to confirm your booking. The balance is due at service.",
+      "answer_sw": "Ndiyo, kuna pesa ya asilimia 30 ya kuanzia. Baaki hulipwa saa ya huduma."
+    },
+    {
+      "question_en": "Do you have a loyalty program?",
+      "question_sw": "Kuna zawadi kwa wageni wanaorudia?",
+      "answer_en": "Yes! Every 5th visit gets you 15% off your next service. Spend 10,000 KSH monthly and earn double points!",
+      "answer_sw": "Ndiyo! Kila kunjia kwa mara ya 5, una discount 15%. Tumia pesa 10,000 kila mwezi, na pata zawadi nyingi!"
+    },
+    {
+      "question_en": "Can I buy products online?",
+      "question_sw": "Naweza kununua bidhaa mtandaoni?",
+      "answer_en": "Yes! Browse our products on this site and order via WhatsApp. We deliver within Nairobi.",
+      "answer_sw": "Ndiyo! Angalia bidhaa na agiza kupitia WhatsApp. Tunafikisha Nairobi."
+    },
+    {
+      "question_en": "What languages do you speak?",
+      "question_sw": "Unazungumza lugha gani?",
+      "answer_en": "We speak English and Swahili. Our entire team is bilingual to serve you better!",
+      "answer_sw": "Tunazungumza Kiingereza na Kiswahili."
+    }
+  ],
+  "promotions": [
+    {
+      "title_en": "Summer Glow Special",
+      "title_sw": "Hadidhi ya Joto",
+      "description_en": "Get 25% off any color treatment when booked with a haircut. Valid through June!",
+      "description_sw": "Pata discount 25% kwa kuonja rangi pamoja na kunyoa. Hadi Juin!"
+    },
+    {
+      "title_en": "New Client Welcome Offer",
+      "title_sw": "Karibu Wageni Wapya",
+      "description_en": "First-time clients get 20% off any service. Just mention 'WELCOME20' when booking!",
+      "description_sw": "Wageni wapya pata discount 20%. Sema 'WELCOME20' wakati wa kuagiza."
+    },
+    {
+      "title_en": "Refer a Friend Program",
+      "title_sw": "Kamatia Rafiki",
+      "description_en": "Refer a friend and both of you get 1000 KSH credit toward your next visit!",
+      "description_sw": "Kamatia rafiki na mpaka 1000 KSH kwa wageni wote."
+    }
+  ]
+}

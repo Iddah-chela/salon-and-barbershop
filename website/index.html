@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty's Salon & Barbershop - Where Elegance Meets Excellence</title>
+    <script src="assets/js/site-data.js"></script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="icon" href="assets/images/favicon.png">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo-section">
+                    <div class="logo">
+                        <img src="assets/images/logo.png" alt="Beauty's Logo" class="logo-img">
+                    </div>
+                    <h1>Beauty's</h1>
+                </div>
+                <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleNavMenu(this)">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div class="mode-switcher" aria-label="Choose site mode">
+                    <button class="mode-btn active" type="button" data-mode-button="salon" onclick="setMode('salon')">Salon</button>
+                    <button class="mode-btn" type="button" data-mode-button="barber" onclick="setMode('barber')">Barber</button>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#" onclick="changePage('home')" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" onclick="changePage('services')" class="nav-link" data-page="services">Services</a></li>
+                    <li><a href="#" onclick="changePage('products')" class="nav-link" data-page="products">Products</a></li>
+                    <li><a href="#" onclick="changePage('pricing')" class="nav-link" data-page="pricing">Pricing</a></li>
+                    <li><a href="#" onclick="changePage('gallery')" class="nav-link" data-page="gallery">Gallery</a></li>
+                    <li><a href="#" onclick="changePage('about')" class="nav-link" data-page="about">About</a></li>
+                    <li><a href="#" onclick="changePage('faq')" class="nav-link" data-page="faq">FAQ</a></li>
+                </ul>
+                <div class="language-toggle">
+                    <button id="langToggle" onclick="toggleLanguage()">Sw</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <div class="mode-banner" id="modeBanner">Salon Mode · Nairobi</div>
+                    <div class="hero-eyebrow" id="hero-eyebrow">Luxury Salon Experience</div>
+                    <h1 id="hero-title">Where Elegance Meets Excellence</h1>
+                    <p id="hero-subtitle">Premium Salon & Barbershop Services in Nairobi</p>
+                    <p id="hero-description">A premium local salon and barbershop built around clean work, calm energy, and easy WhatsApp booking.</p>
+                    <div class="hero-highlights" id="heroHighlights"></div>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" id="hero-cta-primary" onclick="changePage('services')">Explore Services</button>
+                        <button class="btn btn-secondary" id="hero-cta-secondary" onclick="bookNow()">Book Now on WhatsApp</button>
+                    </div>
+                    <div class="hero-stats" id="heroStats"></div>
+                </div>
+                <div class="hero-sidecard" id="heroSidecard"></div>
+            </div>
+
+            <div class="hair-divider"></div>
+
+            <section class="promotions-section">
+                <div class="container">
+                    <h2 id="promotions-title">Salon Offers</h2>
+                    <p id="promotions-subtitle">Current salon deals and first-time welcome perks.</p>
+                    <div class="promotions-grid" id="promotionsGrid"></div>
+                </div>
+            </section>
+
+            <div class="hair-divider"></div>
+
+            <!-- Featured Section -->
+            <section class="featured-section">
+                <div class="container">
+                    <h2 id="featured-title">Why Choose Beauty's?</h2>
+                    <div class="features-grid">
+                        <div class="feature-card salon-accent reveal-item">
+                            <div class="feature-icon" data-icon="flower"></div>
+                            <h3 id="feature1-title">Expert Stylists</h3>
+                            <p id="feature1-text">12-15+ years of experience in every service</p>
+                        </div>
+                        <div class="feature-card barbershop-accent reveal-item">
+                            <div class="feature-icon" data-icon="clipper"></div>
+                            <h3 id="feature2-title">Precision Work</h3>
+                            <p id="feature2-text">Attention to detail in every cut and style</p>
+                        </div>
+                        <div class="feature-card salon-accent reveal-item">
+                            <div class="feature-icon" data-icon="sparkles"></div>
+                            <h3 id="feature3-title">Premium Products</h3>
+                            <p id="feature3-text">100% quality salon-grade materials only</p>
+                        </div>
+                        <div class="feature-card barbershop-accent reveal-item">
+                            <div class="feature-icon" data-icon="beard"></div>
+                            <h3 id="feature4-title">Luxury Experience</h3>
+                            <p id="feature4-text">Spa-like ambiance and relaxation</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="hair-divider"></div>
+
+            <!-- Testimonials Section -->
+            <section class="testimonials-section">
+                <div class="container">
+                    <h2 id="testimonials-title">What Our Clients Say</h2>
+                    <div class="testimonials-grid" id="testimonialsGrid">
+                        <!-- Testimonials loaded via JS -->
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Services Page -->
+        <section id="services" class="page">
+            <div class="page-header">
+                <h1 id="services-title">Our Services</h1>
+                <p id="services-subtitle">Explore our premium salon and barbershop offerings</p>
+            </div>
+
+            <div class="container">
+                
+
+                <div id="servicesGrid" class="services-grid">
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Page -->
+        <section id="pricing" class="page">
+            <div class="page-header">
+                <h1 id="pricing-title">Pricing</h1>
+                <p id="pricing-subtitle">Transparent pricing for all our services</p>
+            </div>
+
+            <div class="container">
+                <div class="pricing-tools" id="pricingTools">
+                    <div class="pricing-search-wrap">
+                        <label class="pricing-label" for="pricingSearch">Search</label>
+                        <input id="pricingSearch" type="search" placeholder="Search services or products">
+                    </div>
+                    <div class="pricing-filter-group" role="tablist" aria-label="Filter pricing items">
+                        <button class="pricing-filter active" type="button" data-pricing-filter="all">All</button>
+                        <button class="pricing-filter" type="button" data-pricing-filter="service">Services</button>
+                        <button class="pricing-filter" type="button" data-pricing-filter="product">Products</button>
+                    </div>
+                    <div class="pricing-select-group">
+                        <div class="pricing-search-wrap">
+                            <label class="pricing-label" for="pricingModeFilter">Mode</label>
+                            <select id="pricingModeFilter">
+                                <option value="all">All modes</option>
+                                <option value="salon">Salon</option>
+                                <option value="barber">Barber</option>
+                            </select>
+                        </div>
+                        <div class="pricing-search-wrap">
+                            <label class="pricing-label" for="pricingPriceFilter">Max price</label>
+                            <select id="pricingPriceFilter">
+                                <option value="all">Any price</option>
+                                <option value="1000">Up to KSH 1,000</option>
+                                <option value="2000">Up to KSH 2,000</option>
+                                <option value="3000">Up to KSH 3,000</option>
+                                <option value="5000">Up to KSH 5,000</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="pricing-summary" id="pricingSummary"></div>
+                </div>
+
+                <div id="pricingGrid" class="pricing-grid"></div>
+            </div>
+        </section>
+
+        <!-- Gallery Page -->
+        <section id="gallery" class="page">
+            <div class="page-header">
+                <h1 id="gallery-title">Gallery</h1>
+                <p id="gallery-subtitle">See our work and salon ambiance</p>
+            </div>
+
+            <div class="container">
+                <div class="gallery-grid" id="galleryGrid">
+                    <div class="gallery-item reveal-item">
+                        <div class="media-frame gallery-media">
+                            <img class="media-image" src="assets/images/gallery-1.jpg" alt="Before and after styling" onerror="this.closest('.media-frame').classList.add('media-missing')">
+                            <div class="media-fallback">
+                                <span>gallery-1.jpg</span>
+                                <p>Before/After styling</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal-item">
+                        <div class="media-frame gallery-media">
+                            <img class="media-image" src="assets/images/gallery-2.jpg" alt="Salon interior" onerror="this.closest('.media-frame').classList.add('media-missing')">
+                            <div class="media-fallback">
+                                <span>gallery-2.jpg</span>
+                                <p>Salon interior</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal-item">
+                        <div class="media-frame gallery-media">
+                            <img class="media-image" src="assets/images/gallery-3.jpg" alt="Team at work" onerror="this.closest('.media-frame').classList.add('media-missing')">
+                            <div class="media-fallback">
+                                <span>gallery-3.jpg</span>
+                                <p>Team at work</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal-item">
+                        <div class="media-frame gallery-media">
+                            <img class="media-image" src="assets/images/gallery-4.jpg" alt="Barbershop section" onerror="this.closest('.media-frame').classList.add('media-missing')">
+                            <div class="media-fallback">
+                                <span>gallery-4.jpg</span>
+                                <p>Barbershop section</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal-item">
+                        <div class="media-frame gallery-media">
+                            <img class="media-image" src="assets/images/gallery-5.jpg" alt="Styling detail" onerror="this.closest('.media-frame').classList.add('media-missing')">
+                            <div class="media-fallback">
+                                <span>gallery-5.jpg</span>
+                                <p>Styling detail</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item reveal-item">
+                        <div class="media-frame gallery-media">
+                            <img class="media-image" src="assets/images/gallery-6.jpg" alt="Happy client moment" onerror="this.closest('.media-frame').classList.add('media-missing')">
+                            <div class="media-fallback">
+                                <span>gallery-6.jpg</span>
+                                <p>Happy client moment</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about" class="page">
+            <div class="page-header">
+                <h1 id="about-title">About Us</h1>
+                <p id="about-subtitle">Meet Beauty's Team</p>
+            </div>
+
+            <div class="container">
+                <div class="about-intro">
+                    <p id="aboutIntroText">
+                        At Beauty's Salon & Barbershop, we believe that looking good is not just about appearance—it's about feeling confident and cared for. 
+                        Founded by Iddah Chelangat, our salon brings together expert stylists, master barbers, and nail technicians dedicated to delivering 
+                        excellence in every service. With over 10+ years of combined experience, we pride ourselves on precision, luxury, and customer satisfaction.
+                    </p>
+                </div>
+
+                <div class="staff-grid" id="staffGrid">
+                    <!-- Staff loaded via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Page -->
+        <section id="products" class="page">
+            <div class="page-header">
+                <h1 id="products-title">Our Products</h1>
+                <p id="products-subtitle">Premium haircare and grooming products</p>
+            </div>
+
+            <div class="container">
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products loaded via JS -->
+                </div>
+
+                <div class="cta-section">
+                    <h2 id="products-order-title">Order Now via WhatsApp</h2>
+                    <p id="products-order-text">Browse our products and place your order through WhatsApp for fast delivery within Nairobi!</p>
+                    <button class="btn btn-primary" onclick="orderViaWhatsApp()">Order on WhatsApp</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Page -->
+        <section id="faq" class="page">
+            <div class="page-header">
+                <h1 id="faq-title">Frequently Asked Questions</h1>
+                <p id="faq-subtitle">Find answers to common questions</p>
+            </div>
+
+            <div class="container">
+                <div class="faq-grid" id="faqGrid">
+                    <!-- FAQ loaded via JS -->
+                </div>
+            </div>
+        </section>
+
+        <div class="hair-divider footer-divider"></div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3 id="footer-contact">Contact Us</h3>
+                        <div class="footer-mini" data-icon="whatsapp"></div>
+                        <p>
+                            <strong id="footer-phone">Phone:</strong> <a href="tel:+254112877755">+254 112 877 755</a><br>
+                            <strong id="footer-email">Email:</strong> <a href="mailto:iddahchelangat1@gmail.com">iddahchelangat1@gmail.com</a><br>
+                            <strong id="footer-location">Location:</strong> Lavington, Nairobi, Kenya
+                        </p>
+                    </div>
+                    <div class="footer-section">
+                        <h3 id="footer-hours">Business Hours</h3>
+                        <p id="footer-hours-text">Monday - Sunday<br>9:00 AM - 6:00 PM</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3 id="footer-follow">Follow Us</h3>
+                        <div class="social-links">
+                            <a href="https://instagram.com/beautys_salon_barbershop" target="_blank">Instagram</a>
+                            <a href="https://facebook.com/beautys-salon-barbershop" target="_blank">Facebook</a>
+                            <a href="https://tiktok.com/@beautys_salon" target="_blank">TikTok</a>
+                        </div>
+                    </div>
+                    <div class="footer-section">
+                        <h3 id="footer-policies">Policies</h3>
+                        <p id="footer-cancellation">Free cancellation up to 5 hours before appointment</p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p id="footer-copyright">&copy; 2024 Beauty's Salon & Barbershop. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="assets/js/translations.js"></script>
+    <script>
+        (function () {
+            if (typeof window.setMode === 'function' && typeof window.changePage === 'function') {
+                return;
+            }
+
+            var request = new XMLHttpRequest();
+            request.open('GET', 'assets/js/script.js', false);
+            request.send(null);
+            if (request.status >= 200 && request.status < 400 && request.responseText) {
+                window.eval(request.responseText);
+            }
+        }());
+    </script>
+</body>
+</html>
