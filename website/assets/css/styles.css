@@ -43,6 +43,7 @@ body {
     color: var(--text-dark);
     background-color: var(--white);
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 a {
@@ -1078,6 +1079,13 @@ a:hover {
         gap: var(--spacing-sm);
     }
 
+    .logo-section h1 {
+        max-width: 5.5ch;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
     .nav-toggle {
         right: var(--spacing-md);
     }
@@ -1985,17 +1993,19 @@ a:hover {
     }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1024px) {
     .hero {
         grid-template-columns: 1fr;
     }
 
     .hero-content {
         padding: 0 1rem;
+        max-width: none;
     }
 
     .hero-sidecard {
-        margin: 0 5rem;
+        margin: 0 auto;
+        width: min(100%, 36rem);
     }
 
     .hero-stats {
@@ -2028,4 +2038,52 @@ a:hover {
     .testimonials-grid {
         grid-template-columns: 1fr;
     }
+}
+
+@media (max-width: 400px) {
+    .hero-sidecard {
+        margin: 0;
+        width: 100%;
+    }
+
+    .logo-section h1 {
+        display: none;
+    }
+}
+
+/* Force single-column hero on small tablets to avoid right-side gap */
+@media (min-width: 769px) and (max-width: 1024px) {
+    html, body { overflow-x: hidden; }
+    .hero {
+        grid-template-columns: 1fr !important;
+        width: 100% !important;
+    }
+    .hero-sidecard {
+        margin: 0 auto !important;
+        width: 100% !important;
+        max-width: 36rem;
+    }
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    /* Ensure the navbar fits on tablet: reduce nav spacing and force menu visible */
+    .navbar .container {
+        align-items: center;
+        padding-left: 0.8rem;
+        padding-right: 0.8rem;
+    }
+
+    .nav-menu {
+        display: flex !important;
+        position: static !important;
+        gap: 0.6rem !important;
+        justify-content: center;
+        font-size: 0.95rem;
+        flex-wrap: wrap;
+    }
+
+    .nav-menu li { opacity: 1 !important; transform: none !important; }
+    .nav-toggle { display: none !important; }
 }
